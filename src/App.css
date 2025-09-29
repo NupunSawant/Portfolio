@@ -123,3 +123,17 @@ button * {
 .section-delay-5 {
   animation-delay: 0.9s;
 }
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+@keyframes blink-glow {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.4; }
+}
+
+.animate-blink-glow {
+  animation: blink-glow 1s step-start infinite;
+}
