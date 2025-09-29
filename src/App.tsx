@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Github, Instagram, Linkedin, MapPin, X } from "lucide-react"
-import { useEffect, useState } from "react"
+import React, { useEffect, useState } from "react"
 import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/shadcn-io/marquee"
 import { CursorProvider, CursorFollow } from "@/components/ui/shadcn-io/animated-cursor"
 import { LiquidButton } from "@/components/ui/shadcn-io/liquid-button"
@@ -143,22 +143,14 @@ export default function App() {
   return (
     <CursorProvider>
       <div className="relative w-full min-h-screen overflow-x-hidden text-white bg-black custom-scrollbar">
-        <div className="relative p-8 pb-32">
+        <div className="p-8 pb-32">
           {/* === Header === */}
-          <div className="flex flex-col items-center gap-6 mb-6 sm:flex-row sm:items-center sm:gap-8">
-            <Avatar
-              className={`w-24 h-24 transition-all duration-700 ${
-                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-              }`}
-            >
+          <div className="flex flex-col items-start gap-6 mb-6 sm:items-center sm:text-center md:flex-row md:items-center md:gap-8 md:text-left">
+            <Avatar className="w-24 h-24">
               <AvatarImage src={ProfileImage} alt="Profile" />
               <AvatarFallback className="text-xl text-white bg-gray-600">NS</AvatarFallback>
             </Avatar>
-            <div
-              className={`flex flex-col justify-center text-center sm:text-left transition-all duration-700 ${
-                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-              }`}
-            >
+            <div className="flex flex-col justify-center text-left sm:text-center md:text-left">
               {showName && (
                 <TextGenerateEffect
                   words="Hey, I'm Nupun Sawant"
@@ -167,20 +159,64 @@ export default function App() {
                   duration={0.6}
                 />
               )}
-              <div className="flex items-center justify-center gap-2 mt-2 sm:justify-start">
+              <div className="flex items-center justify-start gap-2 mt-2 sm:justify-center md:justify-start">
                 <MapPin className="w-4 h-4 text-gray-400" />
                 <span className="text-lg text-gray-400">Mumbai, India</span>
               </div>
             </div>
           </div>
 
+          {/* === About Me === */}
+          <section className="mb-12 section-fade section-delay-1">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-20 h-8 rounded bg-gradient-to-r from-blue-500 to-purple-500" />
+              <h2 className="text-lg font-semibold text-gray-400">About Me</h2>
+              <Separator className="flex-1 bg-gray-500" />
+            </div>
+
+            {/* Timeline layout */}
+            <div className="relative flex flex-col pl-6 space-y-10 border-l-2 border-gray-700">
+              <div className="relative">
+                <div className="absolute flex items-center justify-center w-6 h-6 rounded-full shadow-md -left-9 bg-gradient-to-r from-blue-500 to-purple-500 shadow-blue-500/40"></div>
+                <h3 className="text-xl font-semibold text-white">🎓 Education</h3>
+                <p className="mt-2 text-gray-300">
+                  I’m pursuing <span className="font-semibold text-blue-400">MCA</span>, building strong
+                  foundations in computer science while exploring real-world applications.
+                </p>
+              </div>
+
+              <div className="relative">
+                <div className="absolute flex items-center justify-center w-6 h-6 rounded-full shadow-md -left-9 bg-gradient-to-r from-green-500 to-teal-500 shadow-green-500/40"></div>
+                <h3 className="text-xl font-semibold text-white">💻 Developer</h3>
+                <p className="mt-2 text-gray-300">
+                  Passionate <span className="font-semibold text-purple-400">full-stack web developer</span> skilled in the{" "}
+                  <span className="text-green-400">MERN stack</span> (MongoDB, Express.js, React, Node.js), building responsive and user-friendly apps.
+                </p>
+              </div>
+
+              <div className="relative">
+                <div className="absolute flex items-center justify-center w-6 h-6 rounded-full shadow-md -left-9 bg-gradient-to-r from-pink-500 to-red-500 shadow-pink-500/40"></div>
+                <h3 className="text-xl font-semibold text-white">✨ Interests</h3>
+                <p className="mt-2 text-gray-300">
+                  Exploring <span className="text-yellow-400">new technologies</span>, UI/UX design, and cloud solutions.
+                  I love experimenting with modern tools that make apps more interactive and scalable.
+                </p>
+              </div>
+
+              <div className="relative">
+                <div className="absolute flex items-center justify-center w-6 h-6 rounded-full shadow-md -left-9 bg-gradient-to-r from-orange-500 to-yellow-500 shadow-orange-500/40"></div>
+                <h3 className="text-xl font-semibold text-white">🚀 Goals</h3>
+                <p className="mt-2 text-gray-300">
+                  To become a <span className="font-semibold text-indigo-400">skilled software engineer</span>,
+                  contribute to impactful projects, and keep learning continuously.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* === Technologies === */}
-          <section className="mb-6">
-            <div
-              className={`flex items-center gap-4 mb-4 transition-all duration-700 ${
-                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-              }`}
-            >
+          <section className="mb-6 section-fade section-delay-2">
+            <div className="flex items-center gap-4 mb-4">
               <div className="h-8 rounded w-28 bg-gradient-to-r from-green-500 to-blue-500" />
               <h2 className="text-lg font-semibold text-gray-400">Technologies</h2>
               <Separator className="flex-1 bg-gray-500" />
@@ -190,12 +226,7 @@ export default function App() {
                 {technologies.map((tech, i) => {
                   const neon = getNeon(tech.name)
                   return (
-                    <MarqueeItem
-                      key={i}
-                      className={`flex flex-col items-center mx-6 w-28 transition-all duration-700 ${
-                        showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-                      }`}
-                    >
+                    <MarqueeItem key={i} className="flex flex-col items-center mx-6 w-28">
                       <div
                         className="flex items-center justify-center w-20 h-20 transition-all bg-gray-100 rounded-xl hover:scale-110"
                         style={{ boxShadow: "0 0 0px transparent" }}
@@ -217,26 +248,15 @@ export default function App() {
           </section>
 
           {/* === Projects === */}
-          <section className="mb-24">
-            <div
-              className={`flex items-center gap-4 mb-6 transition-all duration-700 ${
-                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-              }`}
-            >
+          <section className="mb-24 section-fade section-delay-3">
+            <div className="flex items-center gap-4 mb-6">
               <div className="w-20 h-8 rounded bg-gradient-to-r from-purple-500 to-pink-500" />
               <h2 className="text-lg font-semibold text-gray-400">Projects</h2>
               <Separator className="flex-1 bg-gray-500" />
             </div>
-            <div className="grid grid-cols-2 gap-8 mt-10 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-8 mt-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {projects.map((project, index) => (
-                <PinContainer
-                  key={index}
-                  title={project.titles}
-                  href={project.href}
-                  className={`transition-all duration-700 ${
-                    showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-                  }`}
-                >
+                <PinContainer key={index} title={project.titles} href={project.href}>
                   <a
                     href={project.href}
                     target="_blank"
@@ -271,21 +291,13 @@ export default function App() {
           </section>
 
           {/* === Resume === */}
-          <section className="mt-16">
-            <div
-              className={`flex items-center gap-4 mb-4 transition-all duration-700 ${
-                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-              }`}
-            >
+          <section className="mt-16 section-fade section-delay-4">
+            <div className="flex items-center gap-4 mb-4">
               <div className="w-20 h-8 rounded bg-gradient-to-r from-orange-500 to-red-500" />
               <h2 className="text-lg font-semibold text-gray-400">Resume</h2>
               <Separator className="flex-1 bg-gray-500" />
             </div>
-            <div
-              className={`flex flex-col items-start gap-3 transition-all duration-700 ${
-                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-              }`}
-            >
+            <div className="flex flex-col items-start gap-3 sm:items-center sm:text-center md:items-start md:text-left">
               <a
                 href={Resume}
                 download="Nupun-Sawant-Resume.pdf"
@@ -303,13 +315,9 @@ export default function App() {
         </div>
 
         {/* === Social Dock === */}
-        <Dock
-          className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 
+        <Dock className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 
           bg-gradient-to-r from-gray-800/70 to-gray-900/30 
-          backdrop-blur-md rounded-2xl px-6 py-3 border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.5)] transition-all duration-700 ${
-            showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
-          }`}
-        >
+          backdrop-blur-md rounded-2xl px-6 py-3 border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.5)]">
           {socialLinks.map((social) => {
             const neon = getNeon(social.name)
             return (
@@ -337,9 +345,19 @@ export default function App() {
           })}
         </Dock>
 
+        {/* Bottom Fade */}
         <div className="absolute bottom-0 left-0 w-full h-16 pointer-events-none bg-gradient-to-t from-black to-transparent" />
+
+        {/* Cursor */}
         <CursorFollow />
+
+        {/* Toaster */}
         <Toaster richColors position="bottom-right" />
+
+        {/* Page Load Blur Overlay */}
+        {showOverlay && (
+          <div className="fixed inset-0 z-[999] pointer-events-none animate-page-reveal bg-black/40 backdrop-blur-[12px]" />
+        )}
       </div>
     </CursorProvider>
   )
