@@ -14,7 +14,6 @@ type CursorContextType = {
   cursorPos: { x: number; y: number }
   isActive: boolean
   containerRef: React.RefObject<HTMLDivElement | null>
-  cursorRef: React.RefObject<HTMLDivElement | null>
   hovered: boolean
   label: string | null
   clicked: boolean
@@ -51,7 +50,6 @@ function CursorProvider({ ref, children, ...props }: CursorProviderProps) {
   const [hideCustom, setHideCustom] = React.useState(false)
 
   const containerRef = React.useRef<HTMLDivElement>(null)
-  const cursorRef = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => containerRef.current as HTMLDivElement)
 
   const toggleGameMode = () => setGameMode((prev) => !prev)
@@ -126,7 +124,6 @@ function CursorProvider({ ref, children, ...props }: CursorProviderProps) {
         cursorPos,
         isActive,
         containerRef,
-        cursorRef,
         hovered,
         label,
         clicked,
@@ -161,7 +158,6 @@ function CursorFollow({
   const {
     cursorPos,
     isActive,
-    cursorRef,
     hovered,
     label,
     clicked,

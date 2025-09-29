@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Github, Instagram, Linkedin, MapPin, X } from "lucide-react"
-import React, { useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/shadcn-io/marquee"
 import { CursorProvider, CursorFollow } from "@/components/ui/shadcn-io/animated-cursor"
 import { LiquidButton } from "@/components/ui/shadcn-io/liquid-button"
@@ -35,7 +35,6 @@ import Resume from "@/assets/Nupun_Sawant_Resume.pdf"
 export default function App() {
   const [showOverlay, setShowOverlay] = useState(true)
   const [showName, setShowName] = useState(false)
-  const [showSections, setShowSections] = useState(false)
 
   useEffect(() => {
     const overlayTimer = setTimeout(() => {
@@ -43,14 +42,7 @@ export default function App() {
       setShowName(true)
     }, 2000)
 
-    const sectionsTimer = setTimeout(() => {
-      setShowSections(true)
-    }, 3000) // sections appear after name animation starts
-
-    return () => {
-      clearTimeout(overlayTimer)
-      clearTimeout(sectionsTimer)
-    }
+    return () => clearTimeout(overlayTimer)
   }, [])
 
   const handleResumeClick = () => {
@@ -151,15 +143,22 @@ export default function App() {
   return (
     <CursorProvider>
       <div className="relative w-full min-h-screen overflow-x-hidden text-white bg-black custom-scrollbar">
-        <div className="p-8 pb-32">
+        <div className="relative p-8 pb-32">
           {/* === Header === */}
           <div className="flex flex-col items-center gap-6 mb-6 sm:flex-row sm:items-center sm:gap-8">
-            <Avatar className="w-24 h-24">
+            <Avatar
+              className={`w-24 h-24 transition-all duration-700 ${
+                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+              }`}
+            >
               <AvatarImage src={ProfileImage} alt="Profile" />
               <AvatarFallback className="text-xl text-white bg-gray-600">NS</AvatarFallback>
             </Avatar>
-            <div className="flex flex-col justify-center text-center sm:text-left">
-              {/* ✅ Name shows only after overlay is gone */}
+            <div
+              className={`flex flex-col justify-center text-center sm:text-left transition-all duration-700 ${
+                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+              }`}
+            >
               {showName && (
                 <TextGenerateEffect
                   words="Hey, I'm Nupun Sawant"
@@ -175,143 +174,142 @@ export default function App() {
             </div>
           </div>
 
-          {/* === About Me === */}
-          {showSections && (
-            <section className="mb-12 section-fade section-delay-1">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-20 h-8 rounded bg-gradient-to-r from-blue-500 to-purple-500" />
-                <h2 className="text-lg font-semibold text-gray-400">About Me</h2>
-                <Separator className="flex-1 bg-gray-500" />
-              </div>
-              <Card className="bg-[#111] border border-gray-800 rounded-2xl shadow-md hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all duration-500">
-                <CardContent className="flex flex-col items-center gap-6 p-6 sm:flex-row">
-                  <div className="flex items-center justify-center w-16 h-16 text-2xl font-bold text-white rounded-xl bg-gradient-to-r from-blue-500 to-purple-500">
-                    💡
-                  </div>
-                  <div className="text-center sm:text-left">
-                    <h3 className="mb-2 text-xl font-semibold text-white">Who Am I?</h3>
-                    <p className="max-w-3xl text-lg leading-relaxed text-gray-300">
-                      I'm an MCA student and full-stack web developer passionate about building
-                      responsive, user-friendly applications using the MERN stack. I love turning
-                      ideas into real-world projects and continuously exploring new technologies to
-                      enhance my skills.
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </section>
-          )}
-
           {/* === Technologies === */}
-          {showSections && (
-            <section className="mb-6 section-fade section-delay-2">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="h-8 rounded w-28 bg-gradient-to-r from-green-500 to-blue-500" />
-                <h2 className="text-lg font-semibold text-gray-400">Technologies</h2>
-                <Separator className="flex-1 bg-gray-500" />
-              </div>
-              <Marquee className="py-6">
-                <MarqueeContent>
-                  {technologies.map((tech, i) => {
-                    const neon = getNeon(tech.name)
-                    return (
-                      <MarqueeItem key={i} className="flex flex-col items-center mx-6 w-28">
-                        <div
-                          className="flex items-center justify-center w-20 h-20 transition-all bg-gray-100 rounded-xl hover:scale-110"
-                          style={{ boxShadow: "0 0 0px transparent" }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.boxShadow = `0 0 20px ${neon}, 0 0 40px ${neon}`
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.boxShadow = "0 0 0px transparent"
-                          }}
-                        >
-                          <img src={tech.src} alt={tech.name} className="object-contain w-12 h-12" />
-                        </div>
-                        <span className="mt-2 text-xs text-gray-400">{tech.name}</span>
-                      </MarqueeItem>
-                    )
-                  })}
-                </MarqueeContent>
-              </Marquee>
-            </section>
-          )}
-
-          {/* === Projects === */}
-          {showSections && (
-            <section className="mb-24 section-fade section-delay-3">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-20 h-8 rounded bg-gradient-to-r from-purple-500 to-pink-500" />
-                <h2 className="text-lg font-semibold text-gray-400">Projects</h2>
-                <Separator className="flex-1 bg-gray-500" />
-              </div>
-              <div className="grid grid-cols-2 gap-8 mt-10 md:grid-cols-3 lg:grid-cols-4">
-                {projects.map((project, index) => (
-                  <PinContainer key={index} title={project.titles} href={project.href}>
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block no-underline"
-                      onClick={() => toast.info(`🔗 Opening ${project.title}`)}
+          <section className="mb-6">
+            <div
+              className={`flex items-center gap-4 mb-4 transition-all duration-700 ${
+                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+              }`}
+            >
+              <div className="h-8 rounded w-28 bg-gradient-to-r from-green-500 to-blue-500" />
+              <h2 className="text-lg font-semibold text-gray-400">Technologies</h2>
+              <Separator className="flex-1 bg-gray-500" />
+            </div>
+            <Marquee className="py-6">
+              <MarqueeContent>
+                {technologies.map((tech, i) => {
+                  const neon = getNeon(tech.name)
+                  return (
+                    <MarqueeItem
+                      key={i}
+                      className={`flex flex-col items-center mx-6 w-28 transition-all duration-700 ${
+                        showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+                      }`}
                     >
                       <div
-                        className={`relative rounded-xl p-[2px] animate-pulse-glow ${
-                          index === 0
-                            ? "bg-gradient-to-r from-purple-500 to-pink-500"
-                            : index === 1
-                            ? "bg-gradient-to-r from-pink-500 to-rose-500"
-                            : index === 2
-                            ? "bg-gradient-to-r from-blue-500 to-cyan-500"
-                            : "bg-gradient-to-r from-green-500 to-emerald-500"
-                        }`}
+                        className="flex items-center justify-center w-20 h-20 transition-all bg-gray-100 rounded-xl hover:scale-110"
+                        style={{ boxShadow: "0 0 0px transparent" }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.boxShadow = `0 0 20px ${neon}, 0 0 40px ${neon}`
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.boxShadow = "0 0 0px transparent"
+                        }}
                       >
-                        <Card
-                          className={`bg-[#1e1e22] rounded-xl aspect-square min-h-[320px] flex hover:scale-105 transition-transform duration-300 ${project.glow}`}
-                        >
-                          <CardContent className="flex flex-col items-center justify-center p-6 text-center">
-                            <h3 className="mb-4 text-xl font-bold text-white">{project.title}</h3>
-                            <p className="text-sm leading-relaxed text-gray-300">{project.description}</p>
-                          </CardContent>
-                        </Card>
+                        <img src={tech.src} alt={tech.name} className="object-contain w-12 h-12" />
                       </div>
-                    </a>
-                  </PinContainer>
-                ))}
-              </div>
-            </section>
-          )}
+                      <span className="mt-2 text-xs text-gray-400">{tech.name}</span>
+                    </MarqueeItem>
+                  )
+                })}
+              </MarqueeContent>
+            </Marquee>
+          </section>
+
+          {/* === Projects === */}
+          <section className="mb-24">
+            <div
+              className={`flex items-center gap-4 mb-6 transition-all duration-700 ${
+                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+              }`}
+            >
+              <div className="w-20 h-8 rounded bg-gradient-to-r from-purple-500 to-pink-500" />
+              <h2 className="text-lg font-semibold text-gray-400">Projects</h2>
+              <Separator className="flex-1 bg-gray-500" />
+            </div>
+            <div className="grid grid-cols-2 gap-8 mt-10 md:grid-cols-3 lg:grid-cols-4">
+              {projects.map((project, index) => (
+                <PinContainer
+                  key={index}
+                  title={project.titles}
+                  href={project.href}
+                  className={`transition-all duration-700 ${
+                    showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+                  }`}
+                >
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block no-underline"
+                    onClick={() => toast.info(`🔗 Opening ${project.title}`)}
+                  >
+                    <div
+                      className={`relative rounded-xl p-[2px] animate-pulse-glow ${
+                        index === 0
+                          ? "bg-gradient-to-r from-purple-500 to-pink-500"
+                          : index === 1
+                          ? "bg-gradient-to-r from-pink-500 to-rose-500"
+                          : index === 2
+                          ? "bg-gradient-to-r from-blue-500 to-cyan-500"
+                          : "bg-gradient-to-r from-green-500 to-emerald-500"
+                      }`}
+                    >
+                      <Card
+                        className={`bg-[#1e1e22] rounded-xl aspect-square min-h-[320px] flex hover:scale-105 transition-transform duration-300 ${project.glow}`}
+                      >
+                        <CardContent className="flex flex-col items-center justify-center p-6 text-center">
+                          <h3 className="mb-4 text-xl font-bold text-white">{project.title}</h3>
+                          <p className="text-sm leading-relaxed text-gray-300">{project.description}</p>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </a>
+                </PinContainer>
+              ))}
+            </div>
+          </section>
 
           {/* === Resume === */}
-          {showSections && (
-            <section className="mt-16 section-fade section-delay-4">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-20 h-8 rounded bg-gradient-to-r from-orange-500 to-red-500" />
-                <h2 className="text-lg font-semibold text-gray-400">Resume</h2>
-                <Separator className="flex-1 bg-gray-500" />
-              </div>
-              <div className="flex flex-col items-start gap-3">
-                <a
-                  href={Resume}
-                  download="Nupun-Sawant-Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleResumeClick}
-                >
-                  <LiquidButton size="lg" variant="default">
-                    <span className="font-semibold text-md">Download Resume</span>
-                  </LiquidButton>
-                </a>
-                <p className="max-w-lg text-gray-400 text-md">Click to download my resume instantly.</p>
-              </div>
-            </section>
-          )}
+          <section className="mt-16">
+            <div
+              className={`flex items-center gap-4 mb-4 transition-all duration-700 ${
+                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+              }`}
+            >
+              <div className="w-20 h-8 rounded bg-gradient-to-r from-orange-500 to-red-500" />
+              <h2 className="text-lg font-semibold text-gray-400">Resume</h2>
+              <Separator className="flex-1 bg-gray-500" />
+            </div>
+            <div
+              className={`flex flex-col items-start gap-3 transition-all duration-700 ${
+                showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+              }`}
+            >
+              <a
+                href={Resume}
+                download="Nupun-Sawant-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleResumeClick}
+              >
+                <LiquidButton size="lg" variant="default">
+                  <span className="font-semibold text-md">Download Resume</span>
+                </LiquidButton>
+              </a>
+              <p className="max-w-lg text-gray-400 text-md">Click to download my resume instantly.</p>
+            </div>
+          </section>
         </div>
 
         {/* === Social Dock === */}
-        <Dock className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 
+        <Dock
+          className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 
           bg-gradient-to-r from-gray-800/70 to-gray-900/30 
-          backdrop-blur-md rounded-2xl px-6 py-3 border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.5)]">
+          backdrop-blur-md rounded-2xl px-6 py-3 border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.5)] transition-all duration-700 ${
+            showOverlay ? "blur-md opacity-70" : "blur-0 opacity-100"
+          }`}
+        >
           {socialLinks.map((social) => {
             const neon = getNeon(social.name)
             return (
@@ -339,19 +337,9 @@ export default function App() {
           })}
         </Dock>
 
-        {/* Bottom Fade */}
         <div className="absolute bottom-0 left-0 w-full h-16 pointer-events-none bg-gradient-to-t from-black to-transparent" />
-
-        {/* Cursor */}
         <CursorFollow />
-
-        {/* Toaster */}
         <Toaster richColors position="bottom-right" />
-
-        {/* === Page Load Blur Overlay === */}
-        {showOverlay && (
-          <div className="fixed inset-0 z-[999] pointer-events-none animate-page-reveal bg-black/40 backdrop-blur-[12px]" />
-        )}
       </div>
     </CursorProvider>
   )

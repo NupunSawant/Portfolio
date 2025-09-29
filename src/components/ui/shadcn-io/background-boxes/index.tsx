@@ -1,6 +1,5 @@
 'use client';
 
-import React from "react";
 import { motion } from "framer-motion";
 // ✅ fixed import path
 import { cn } from "@/lib/utils";
