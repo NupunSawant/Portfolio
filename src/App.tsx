@@ -192,6 +192,13 @@ export default function App() {
       href: "https://github.com/NupunSawant/Streamify-Chat-Video-Application",
       glow: "hover:shadow-[0_0_20px_rgba(34,197,94,0.6)]",
     },
+    {
+      title: "Portfolio",
+      description: "A dynamic developer portfolio built with React.js, Tailwind CSS, and Framer Motion featuring interactive UI, smooth animations, and responsive design",
+      titles: "My Portfolio",
+      href: "https://github.com/NupunSawant/Portfolio",
+      glow: "hover:shadow-[0_0_20px_rgba(16,185,129,0.6)]",
+    }
   ]
 
   const BRAND_NEON: Record<string, string> = {
