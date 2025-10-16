@@ -197,7 +197,7 @@ export default function App() {
       description: "A dynamic developer portfolio built with React.js, Tailwind CSS, and Framer Motion featuring interactive UI, smooth animations, and responsive design",
       titles: "My Portfolio",
       href: "https://github.com/NupunSawant/Portfolio",
-      glow: "hover:shadow-[0_0_20px_rgba(16,185,129,0.6)]",
+      glow: "hover:shadow-[0_0_20px_rgba(16,85,129,0.6)]",
     }
   ]
 
